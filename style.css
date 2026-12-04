@@ -1,0 +1,112 @@
+/* PUZZLES WORLD site. Plain CSS: no web fonts, no scripts, nothing loaded from other sites. */
+:root {
+  color-scheme: dark;
+  --bg: #050807;
+  --panel: #0c1210;
+  --ink: #ece6d8;
+  --ink-2: #d8d1c2;
+  --muted: #a39c8b;
+  --gold: #c9a24a;
+  --gold-2: #e4c67f;
+  --line: rgba(201, 162, 74, 0.26);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --arabic: "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.65 var(--sans);
+  overflow-wrap: anywhere;
+}
+/* a faint gold glow at the top, like the light inside the arch */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 45vh;
+  pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 0%, rgba(201, 162, 74, 0.10), transparent 70%);
+}
+.wrap { position: relative; max-width: 44rem; margin: 0 auto; padding: 0 16px 3rem; }
+
+a { color: var(--gold-2); text-underline-offset: 0.2em; }
+a:hover { color: #f3dca4; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+
+/* header */
+header.site {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem;
+  padding: 1.4rem 0 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; color: inherit; }
+.brand img { width: 56px; height: 56px; border-radius: 13px; display: block; box-shadow: 0 0 0 1px var(--line); }
+.wordmark {
+  display: block; font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.17em;
+  color: var(--gold-2); line-height: 1.2;
+}
+.by { display: block; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.12em; }
+nav.top, nav.sub { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font-size: 0.95rem; }
+nav.top { margin-inline-start: auto; }
+nav a { text-decoration: none; color: var(--ink-2); padding: 0.15rem 0; border-bottom: 1px solid transparent; }
+nav a:hover { color: var(--gold-2); border-bottom-color: var(--line); }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--gold); }
+nav.sub { margin: 0 0 0.5rem; }
+
+/* text */
+section.lang { padding-top: 1rem; }
+section.lang + section.lang { margin-top: 3.5rem; border-top: 1px solid var(--line); }
+[lang="ar"] { font-family: var(--arabic); line-height: 1.9; }
+.eyebrow { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 2rem 0 0.4rem; }
+[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 0.92rem; }
+h1 {
+  font-family: var(--serif); font-weight: 600; letter-spacing: 0.01em;
+  font-size: clamp(1.55rem, 5.2vw, 2.1rem); line-height: 1.25; margin: 1.6rem 0 0.4rem;
+}
+.eyebrow + h1 { margin-top: 0; }
+[lang="ar"] h1 { font-family: var(--arabic); letter-spacing: 0; line-height: 1.5; }
+h2 { font-size: 1.06rem; color: var(--gold-2); margin: 2rem 0 0.35rem; letter-spacing: 0.01em; }
+p, li, dd { color: var(--ink-2); }
+p { margin: 0.4rem 0 0.9rem; }
+.meta { color: var(--muted); font-size: 0.9rem; margin-top: 0; }
+.name { font-family: var(--serif); letter-spacing: 0.08em; color: var(--ink); white-space: nowrap; }
+[lang="ar"] .name { font-family: var(--serif); }
+
+.summary {
+  margin: 1.4rem 0 0.6rem; padding: 0.9rem 1.1rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+}
+.summary p { margin: 0; color: var(--ink); }
+.summary strong { color: var(--gold-2); font-weight: 600; }
+
+ul.facts { margin: 0.6rem 0 1rem; padding-inline-start: 1.2rem; }
+ul.facts li { margin: 0.25rem 0; }
+ul.facts li::marker { color: var(--gold); }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.4rem 0 0.4rem; }
+.links a {
+  display: inline-block; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 999px;
+  text-decoration: none; background: var(--panel);
+}
+.links a:hover { border-color: var(--gold); }
+
+dl.faq { margin: 0.4rem 0 0; }
+dl.faq dt { color: var(--ink); font-weight: 600; margin-top: 1.2rem; }
+dl.faq dd { margin: 0.25rem 0 0; }
+
+/* the contact e-mail placeholder: shows as a dashed gold box until "TODO-EMAIL" is replaced by a real address */
+a[href="mailto:TODO-EMAIL"] {
+  font-family: var(--mono); font-size: 0.9em; text-decoration: none; white-space: nowrap;
+  padding: 0 0.35em; border: 1px dashed var(--gold); border-radius: 6px; background: rgba(228, 198, 127, 0.10);
+}
+
+footer {
+  margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.85rem;
+}
