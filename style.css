@@ -110,3 +110,24 @@ footer {
   margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line);
   color: var(--muted); font-size: 0.85rem;
 }
+
+/* front page of version 8: pictures, film, store buttons */
+body::before { background: radial-gradient(60% 100% at 50% 0%, rgba(72, 126, 214, 0.16), transparent 70%); }
+.hero { display: block; margin: 1.2rem 0 0; }
+.hero img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.big { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 9vw, 3.1rem); line-height: 1.1; margin: 1.5rem 0 0.5rem; text-wrap: balance; }
+.big small { display: block; font-size: 0.56em; color: var(--gold-2); margin-top: 0.25em; font-weight: 600; }
+[lang="ar"] .big { font-family: var(--arabic); line-height: 1.45; }
+.lead { font-size: 1.12rem; color: var(--ink); max-width: 34em; }
+.get { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.3rem 0 0.4rem; }
+.get a { flex: 1 1 13rem; text-align: center; padding: 0.95rem 1.1rem; border-radius: 12px; background: var(--gold-2); color: #14110a; font-weight: 700; text-decoration: none; }
+.get a:hover { background: #f3dca4; color: #14110a; }
+.soon { color: var(--gold-2); font-weight: 700; margin: 1.2rem 0 0; }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 1.8rem 0 0.6rem; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 19; object-fit: cover; border-radius: 12px; }
+.film { margin: 1.8rem 0 0.4rem; }
+.film video { display: block; width: min(100%, 20rem); margin: 0 auto; border-radius: 14px; background: #000; aspect-ratio: 9 / 16; }
+ul.worlds { list-style: none; margin: 0.6rem 0 1rem; padding: 0; }
+ul.worlds li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+ul.worlds b { color: var(--ink); }
+@media (max-width: 34rem) { .shots { grid-template-columns: repeat(2, 1fr); } .hero { margin-inline: -16px; } .hero img { border-radius: 0; } }
