@@ -1,0 +1,54 @@
+/* One style for the four pages. No web fonts, no pictures, nothing loaded from elsewhere.
+   Colours: the game's own ink, cream and gold; a cream page with darker gold where the device prefers light. */
+:root {
+  color-scheme: light dark;
+  --page: #f8f1e2;
+  --panel: #fffaf0;
+  --line: #dcc9a0;
+  --text: #2a1f12;
+  --soft: #5f5039;
+  --gold: #7a5210;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #14100b;
+    --panel: #1e1710;
+    --line: #4d3d25;
+    --text: #ece0c8;
+    --soft: #bfb094;
+    --gold: #f0cf86;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  overflow-wrap: break-word;
+}
+header, main, footer { max-width: 44rem; margin: 0 auto; padding-inline: 1.25rem; }
+header { padding-top: 1rem; }
+nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; border-bottom: 1px solid var(--line); }
+nav a { display: inline-block; padding: .6rem 0; min-height: 2.75rem; }
+nav a[aria-current] { color: var(--text); font-weight: 600; text-decoration: none; }
+nav a:nth-child(2) { margin-inline-end: auto; }  /* the other language stands at the far end */
+.game { margin: 2.25rem 0 0; color: var(--soft); }
+h1, h2 { font-family: Cinzel, "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; color: var(--gold); line-height: 1.25; text-wrap: balance; }
+h1 { margin: .15rem 0 .4rem; font-size: clamp(2rem, 7vw, 2.75rem); }
+h2 { margin: 2.25rem 0 .5rem; font-size: 1.35rem; }
+p, ul { margin: 0 0 .9rem; }
+ul { padding-inline-start: 1.3rem; }
+li { margin-bottom: .35rem; }
+li::marker { color: var(--gold); }
+a { color: var(--gold); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+.date { color: var(--soft); }
+.short { margin: 1.5rem 0 0; padding: 1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
+.contact { font-weight: 600; }
+footer { margin-top: 3rem; padding-bottom: 2.5rem; color: var(--soft); }
+footer p { border-top: 1px solid var(--line); padding-top: 1rem; margin: 0; }
+/* Arabic: naskh letters where the device has them, a little larger, with more room between the lines */
+:lang(ar) body { font-family: "Noto Naskh Arabic", "Geeza Pro", "SF Arabic", "Segoe UI", Tahoma, serif; font-size: 1.125rem; line-height: 1.85; }
+:lang(ar) h1, :lang(ar) h2 { font-family: "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif; line-height: 1.45; }
